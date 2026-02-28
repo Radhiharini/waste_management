@@ -1,3 +1,34 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-landing",
+      "description": "A vibrant cityscape with green parks and clean streets, representing an ideal clean city.",
+      "imageUrl": "https://images.unsplash.com/photo-1615770877212-d0aaba1b1962?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjbGVhbiUyMGNpdHl8ZW58MHx8fHwxNzcyMTg3Nzg0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "clean city"
+    },
+    {
+      "id": "user-avatar-1",
+      "description": "Avatar for a sample user.",
+      "imageUrl": "https://images.unsplash.com/photo-1590086782792-42dd2350140d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NzIxNjQ2Nzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "listing-image-1",
+      "description": "A pile of cardboard boxes for recycling.",
+      "imageUrl": "https://images.unsplash.com/photo-1600031316492-ec731a3f4dd6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjYXJkYm9hcmQlMjByZWN5Y2xpbmd8ZW58MHx8fHwxNzcyMjE2NzA0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cardboard recycling"
+    },
+    {
+      "id": "listing-image-2",
+      "description": "A collection of plastic bottles ready for pickup.",
+      "imageUrl": "https://images.unsplash.com/photo-1536939459926-301728717817?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwbGFzdGljJTIwYm90dGxlc3xlbnwwfHx8fDE3NzIxNzgwMjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "plastic bottles"
+    },
+    {
+      "id": "listing-image-3",
+      "description": "Organic kitchen waste for composting.",
+      "imageUrl": "https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8b3JnYW5pYyUyMHdhc3RlfGVufDB8fHx8MTc3MjIwNDI3OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "organic waste"
+    }
+  ]
 }
