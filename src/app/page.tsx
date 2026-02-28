@@ -15,6 +15,9 @@ export default function Home() {
         <Logo />
         <nav className="flex items-center gap-4">
           <Button variant="ghost" asChild>
+            <Link href="/marketplace">Marketplace</Link>
+          </Button>
+          <Button variant="ghost" asChild>
             <Link href="/login">Log In</Link>
           </Button>
           <Button asChild>
@@ -34,10 +37,10 @@ export default function Home() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button size="lg" asChild>
-                  <Link href="/register">Join as a Generator</Link>
+                  <Link href="/generator">I'm a Waste Generator</Link>
                 </Button>
                 <Button size="lg" variant="secondary" asChild>
-                  <Link href="/register">Become a Recycler</Link>
+                  <Link href="/recycler">I'm a Recycler</Link>
                 </Button>
               </div>
             </div>
@@ -67,28 +70,32 @@ export default function Home() {
               </p>
             </div>
             <div className="grid md:grid-cols-3 gap-8">
-              <Card className="text-center shadow-lg hover:shadow-2xl transition-shadow duration-300">
-                <CardHeader>
-                  <div className="mx-auto bg-primary/10 text-primary rounded-full w-16 h-16 flex items-center justify-center">
-                    <PackagePlus className="w-8 h-8" />
-                  </div>
-                  <CardTitle className="font-headline pt-4">Effortless Waste Listing</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">Quickly post recyclable and organic waste with our AI-powered assistant to categorize and estimate environmental impact.</p>
-                </CardContent>
-              </Card>
-              <Card className="text-center shadow-lg hover:shadow-2xl transition-shadow duration-300">
-                <CardHeader>
-                  <div className="mx-auto bg-primary/10 text-primary rounded-full w-16 h-16 flex items-center justify-center">
-                    <Map className="w-8 h-8" />
-                  </div>
-                  <CardTitle className="font-headline pt-4">Smart Recycler Matching</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">Recyclers can find and accept nearby waste pickups through an interactive map, optimizing routes and efficiency.</p>
-                </CardContent>
-              </Card>
+              <Link href="/generator" className="block">
+                <Card className="text-center shadow-lg hover:shadow-2xl transition-shadow duration-300 h-full">
+                  <CardHeader>
+                    <div className="mx-auto bg-primary/10 text-primary rounded-full w-16 h-16 flex items-center justify-center">
+                      <PackagePlus className="w-8 h-8" />
+                    </div>
+                    <CardTitle className="font-headline pt-4">Effortless Waste Listing</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground">Quickly post recyclable and organic waste with our AI-powered assistant to categorize and estimate environmental impact.</p>
+                  </CardContent>
+                </Card>
+              </Link>
+              <Link href="/marketplace" className="block">
+                <Card className="text-center shadow-lg hover:shadow-2xl transition-shadow duration-300 h-full">
+                  <CardHeader>
+                    <div className="mx-auto bg-primary/10 text-primary rounded-full w-16 h-16 flex items-center justify-center">
+                      <Map className="w-8 h-8" />
+                    </div>
+                    <CardTitle className="font-headline pt-4">Browse the Marketplace</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground">Recyclers can find and accept nearby waste pickups through an interactive map, optimizing routes and efficiency.</p>
+                  </CardContent>
+                </Card>
+              </Link>
               <Card className="text-center shadow-lg hover:shadow-2xl transition-shadow duration-300">
                 <CardHeader>
                   <div className="mx-auto bg-primary/10 text-primary rounded-full w-16 h-16 flex items-center justify-center">
