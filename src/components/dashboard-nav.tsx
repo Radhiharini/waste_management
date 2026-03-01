@@ -23,15 +23,16 @@ export function DashboardNav() {
     <SidebarMenu>
       {navItems.map((item) => (
         <SidebarMenuItem key={item.href}>
-          <Link href={item.href} passHref legacyBehavior>
-            <SidebarMenuButton
-              isActive={pathname === item.href}
-              tooltip={item.label}
-            >
+          <SidebarMenuButton
+            asChild
+            isActive={pathname === item.href}
+            tooltip={item.label}
+          >
+            <Link href={item.href}>
               <item.icon />
               <span>{item.label}</span>
-            </SidebarMenuButton>
-          </Link>
+            </Link>
+          </SidebarMenuButton>
         </SidebarMenuItem>
       ))}
     </SidebarMenu>
@@ -43,15 +44,16 @@ export function DashboardNavFooter() {
     return (
         <SidebarMenu>
             <SidebarMenuItem>
-                <Link href="/dashboard/settings" passHref legacyBehavior>
-                    <SidebarMenuButton
+                <SidebarMenuButton
+                    asChild
                     isActive={pathname === '/dashboard/settings'}
                     tooltip="Settings"
                     >
-                    <Settings />
-                    <span>Settings</span>
-                    </SidebarMenuButton>
-                </Link>
+                    <Link href="/dashboard/settings">
+                        <Settings />
+                        <span>Settings</span>
+                    </Link>
+                </SidebarMenuButton>
             </SidebarMenuItem>
         </SidebarMenu>
     )
