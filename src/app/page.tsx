@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { PackagePlus, Map, BarChart3, ArrowRight } from 'lucide-react';
+import { PackagePlus, Map, BarChart3, ArrowRight, Truck } from 'lucide-react';
 import Logo from '@/components/logo';
 import { placeholderImages } from '@/lib/data';
 
@@ -33,14 +33,17 @@ export default function Home() {
                 Transforming Waste, Empowering Communities.
               </h1>
               <p className="text-lg text-muted-foreground">
-                EcoShift is a digital waste redirection engine connecting waste generators with recyclers to build a cleaner Madurai and a thriving circular economy.
+                EcoShift is a digital waste delivery platform where generators post waste, delivery partners collect it, and collectors receive the material they need.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button size="lg" asChild>
                   <Link href="/generator">I'm a Waste Generator</Link>
                 </Button>
+                <Button size="lg" variant="outline" asChild>
+                  <Link href="/delivery">I'm a Delivery Partner</Link>
+                </Button>
                 <Button size="lg" variant="secondary" asChild>
-                  <Link href="/recycler">I'm a Recycler</Link>
+                  <Link href="/recycler">I'm a Collector</Link>
                 </Button>
               </div>
             </div>
@@ -79,7 +82,20 @@ export default function Home() {
                     <CardTitle className="font-headline pt-4">Effortless Waste Listing</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-muted-foreground">Quickly post recyclable and organic waste with our AI-powered assistant to categorize and estimate environmental impact.</p>
+                    <p className="text-muted-foreground">Quickly post recyclable and organic waste so the right delivery partner can pick it up.</p>
+                  </CardContent>
+                </Card>
+              </Link>
+              <Link href="/delivery" className="block">
+                <Card className="text-center shadow-lg hover:shadow-2xl transition-shadow duration-300 h-full">
+                  <CardHeader>
+                    <div className="mx-auto bg-primary/10 text-primary rounded-full w-16 h-16 flex items-center justify-center">
+                      <Truck className="w-8 h-8" />
+                    </div>
+                    <CardTitle className="font-headline pt-4">Delivery Partner Network</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground">Pickup waste from generators and deliver it to collectors who requested that same type of material.</p>
                   </CardContent>
                 </Card>
               </Link>
@@ -92,7 +108,7 @@ export default function Home() {
                     <CardTitle className="font-headline pt-4">Browse the Marketplace</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-muted-foreground">Recyclers can find and accept nearby waste pickups through an interactive map, optimizing routes and efficiency.</p>
+                    <p className="text-muted-foreground">Collectors can find available waste and receive deliveries through a more structured matching flow.</p>
                   </CardContent>
                 </Card>
               </Link>

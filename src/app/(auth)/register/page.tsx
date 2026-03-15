@@ -49,7 +49,8 @@ export default function RegisterPage() {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="generator">Waste Generator</SelectItem>
-                <SelectItem value="recycler">Recycler / Composter</SelectItem>
+                <SelectItem value="collector">Collector / Recycler / Composter</SelectItem>
+                <SelectItem value="delivery">Delivery Partner</SelectItem>
               </SelectContent>
             </Select>
           </div>

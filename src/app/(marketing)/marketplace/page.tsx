@@ -15,7 +15,7 @@ export default function MarketplacePage() {
                 Waste Marketplace
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Browse available waste listings from generators across Madurai. Find recyclable materials and organic waste for your operations.
+                Collectors can order waste from generators here. Once ordered, the delivery partner is notified to collect the waste from the generator and deliver it to the collector.
             </p>
         </div>
 

@@ -15,9 +15,14 @@ import {z} from 'genkit';
 const AiPoweredWasteListingAssistantInputSchema = z.object({
   wasteDescription: z
     .string()
+    .optional()
     .describe(
       'A detailed description of the waste, including type, estimated quantity, and any relevant conditions.'
     ),
+  imageDataUri: z
+    .string()
+    .optional()
+    .describe('An optional waste image as a data URI.'),
 });
 export type AiPoweredWasteListingAssistantInput = z.infer<
   typeof AiPoweredWasteListingAssistantInputSchema
@@ -54,20 +59,33 @@ const prompt = ai.definePrompt({
   name: 'wasteListingAssistantPrompt',
   input: {schema: AiPoweredWasteListingAssistantInputSchema},
   output: {schema: AiPoweredWasteListingAssistantOutputSchema},
-  prompt: `You are an expert waste management and environmental impact assistant for the EcoShift application.
-Your task is to analyze a user's waste description, categorize it accurately for recycling or composting, and provide estimated environmental benefits.
+  messages: input => [
+    {
+      role: 'user',
+      content: [
+        {
+          text: `You are an expert waste management and environmental impact assistant for the EcoShift application.
+Your task is to analyze the waste from the provided text description and/or image, categorize it accurately for recycling or composting, and provide estimated environmental benefits.
 
 When providing estimates for CO2 reduction and landfill diversion, consider common waste quantities for the described item and provide reasonable, positive numerical values. Assume successful recycling or composting.
 
-Here are some example categories you should aim for:
+Choose a category close to one of these:
 - Recyclable - Paper
 - Recyclable - Plastic
 - Recyclable - Glass
 - Recyclable - Metal
 - Organic - Food Waste
 - Organic - Yard Waste
+- Mixed Recyclables
 
-Waste Description: {{{wasteDescription}}}`,
+If an image is provided, use it as the main clue. If both image and text are provided, combine them.
+
+Waste Description: ${input.wasteDescription || 'No text description provided.'}`,
+        },
+        ...(input.imageDataUri ? [{media: {url: input.imageDataUri}}] : []),
+      ],
+    },
+  ],
 });
 
 const aiPoweredWasteListingAssistantFlow = ai.defineFlow(

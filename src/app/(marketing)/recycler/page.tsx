@@ -4,6 +4,7 @@ import { CheckCircle } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { placeholderImages } from '@/lib/data';
+import CollectorRequestForm from "./collector-request-form";
 
 export default function RecyclerPage() {
     const recyclerImage = placeholderImages.find(p => p.id === "listing-image-1");
@@ -24,10 +25,10 @@ export default function RecyclerPage() {
         </div>
         <div>
           <h1 className="text-4xl md:text-5xl font-headline font-bold tracking-tighter mb-6">
-            For Recyclers & Composter
+            For Collectors, Recyclers & Composters
           </h1>
           <p className="text-lg text-muted-foreground mb-8">
-            Find a steady stream of recyclable materials and organic waste. EcoShift connects you directly with local businesses, helping you optimize your collection routes and grow your operation.
+            Tell EcoShift what waste you need. Generators post available waste, delivery partners move it, and you receive the material that matches your requirement.
           </p>
           <Card className="mb-8">
             <CardHeader>
@@ -38,7 +39,7 @@ export default function RecyclerPage() {
                 <CheckCircle className="h-6 w-6 text-primary mt-1" />
                 <div>
                   <h3 className="font-semibold">Discover Nearby Waste</h3>
-                  <p className="text-muted-foreground">Use our interactive map to find and accept waste pickups in your area.</p>
+                  <p className="text-muted-foreground">Discover matching waste requests and available listings in your area.</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
@@ -52,15 +53,18 @@ export default function RecyclerPage() {
                 <CheckCircle className="h-6 w-6 text-primary mt-1" />
                 <div>
                   <h3 className="font-semibold">Streamline Your Logistics</h3>
-                  <p className="text-muted-foreground">Manage your pickups and plan your routes efficiently through our dashboard.</p>
+                  <p className="text-muted-foreground">Receive waste through delivery partners instead of managing every pickup yourself.</p>
                 </div>
               </div>
             </CardContent>
           </Card>
           <Button size="lg" asChild>
-            <Link href="/register">Become a Partner</Link>
+            <Link href="/register">Register as Collector</Link>
           </Button>
         </div>
+      </div>
+      <div className="mt-16 max-w-2xl">
+        <CollectorRequestForm />
       </div>
     </div>
   );

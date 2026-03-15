@@ -3,7 +3,7 @@ export type User = {
   name: string;
   email: string;
   avatarUrl: string;
-  type: 'generator' | 'recycler';
+  type: 'generator' | 'collector' | 'delivery';
   ward: string;
 };
 
@@ -14,6 +14,7 @@ export type WasteListing = {
   description: string;
   category: string;
   quantity: string;
+  pickupAddress: string;
   imageUrl: string;
   imageHint: string;
   location: {
@@ -26,6 +27,19 @@ export type WasteListing = {
   createdAt: string;
 };
 
+export type DeliveryRequest = {
+  id: string;
+  listingId: string;
+  generatorId: string;
+  collectorId: string;
+  deliveryPartnerId: string;
+  wasteType: string;
+  quantity: string;
+  pickupArea: string;
+  dropoffArea: string;
+  status: 'new' | 'pickup_scheduled' | 'picked_up' | 'delivered';
+};
+
 export type WardStat = {
   ward: string;
   diverted: number;
@@ -36,4 +50,11 @@ export type WardStat = {
 export type TimeSeriesDataPoint = {
   date: string;
   'Waste Diverted': number;
+};
+
+export type ImagePlaceholder = {
+  id: string;
+  description: string;
+  imageUrl: string;
+  imageHint: string;
 };

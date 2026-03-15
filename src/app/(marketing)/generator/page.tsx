@@ -16,7 +16,7 @@ export default function GeneratorPage() {
             For Waste Generators
           </h1>
           <p className="text-lg text-muted-foreground mb-8">
-            Turn your waste into a resource. EcoShift makes it easy for hotels, restaurants, and businesses to connect with recyclers, reduce landfill costs, and contribute to a circular economy.
+            Turn your waste into a resource. EcoShift helps hotels, restaurants, and businesses post waste so a delivery partner can collect it and send it to the right collector.
           </p>
           <Card className="mb-8">
             <CardHeader>
@@ -34,7 +34,7 @@ export default function GeneratorPage() {
                 <CheckCircle className="h-6 w-6 text-primary mt-1" />
                 <div>
                   <h3 className="font-semibold">Scheduled Pickups</h3>
-                  <p className="text-muted-foreground">Connect with verified recyclers who can pick up your waste on a regular schedule that works for you.</p>
+                  <p className="text-muted-foreground">Connect with delivery partners who can collect your waste on a regular schedule that works for you.</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
@@ -47,7 +47,7 @@ export default function GeneratorPage() {
             </CardContent>
           </Card>
           <Button size="lg" asChild>
-            <Link href="/register">Start Listing Your Waste</Link>
+            <Link href="/dashboard/create">Start Listing Your Waste</Link>
           </Button>
         </div>
         <div className="relative h-80 md:h-[500px] rounded-2xl overflow-hidden shadow-2xl">

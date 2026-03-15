@@ -8,6 +8,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
+import { useToast } from '@/hooks/use-toast';
 
 interface ListingsViewProps {
   listings: WasteListing[];
@@ -16,8 +17,22 @@ interface ListingsViewProps {
 
 export default function ListingsView({ listings, apiKey }: ListingsViewProps) {
   const [selectedListing, setSelectedListing] = useState<WasteListing | null>(null);
+  const [orderedListingIds, setOrderedListingIds] = useState<string[]>([]);
+  const { toast } = useToast();
 
   const center = { lat: 9.9252, lng: 78.1198 }; // Madurai center
+
+  function handleOrder(listing: WasteListing) {
+    if (orderedListingIds.includes(listing.id)) {
+      return;
+    }
+
+    setOrderedListingIds((current) => [...current, listing.id]);
+    toast({
+      title: 'Collector order placed',
+      description: 'The delivery partner has been notified to pick up this waste from the generator and deliver it to the collector.',
+    });
+  }
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-full">
@@ -47,6 +62,9 @@ export default function ListingsView({ listings, apiKey }: ListingsViewProps) {
                   <h4 className="font-bold font-headline">{selectedListing.title}</h4>
                   <p className="text-sm">{selectedListing.category}</p>
                   <p className="text-sm text-muted-foreground">{selectedListing.quantity}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    Pickup: {selectedListing.pickupAddress}
+                  </p>
                 </div>
               </InfoWindow>
             )}
@@ -54,7 +72,7 @@ export default function ListingsView({ listings, apiKey }: ListingsViewProps) {
         </APIProvider>
       </div>
       <div className="lg:col-span-1 h-full flex flex-col">
-        <h3 className="text-lg font-semibold mb-2">Available Pickups</h3>
+        <h3 className="text-lg font-semibold mb-2">Collector Orders</h3>
         <ScrollArea className="flex-grow border rounded-lg">
           <div className="space-y-4 p-4">
             {listings.map((listing) => (
@@ -73,8 +91,19 @@ export default function ListingsView({ listings, apiKey }: ListingsViewProps) {
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground line-clamp-2">{listing.description}</p>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    <span className="font-medium text-foreground">Generator address:</span> {listing.pickupAddress}
+                  </p>
+                  {orderedListingIds.includes(listing.id) ? (
+                    <div className="mt-3 rounded-lg bg-primary/5 p-3 text-sm text-muted-foreground">
+                      <span className="font-medium text-foreground">Order flow started:</span> collector ordered this waste, and the delivery person has been notified.
+                    </div>
+                  ) : null}
                 </CardContent>
-                <CardFooter>
+                <CardFooter className="grid w-full gap-2">
+                  <Button className="w-full" onClick={() => handleOrder(listing)} disabled={orderedListingIds.includes(listing.id)}>
+                    {orderedListingIds.includes(listing.id) ? 'Delivery Notified' : 'Order Waste'}
+                  </Button>
                   <Button
                     className="w-full"
                     variant="secondary"

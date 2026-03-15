@@ -18,6 +18,9 @@ export default function MarketingLayout({
             <Link href="/marketplace">Marketplace</Link>
           </Button>
           <Button variant="ghost" asChild>
+            <Link href="/delivery">Delivery</Link>
+          </Button>
+          <Button variant="ghost" asChild>
             <Link href="/login">Log In</Link>
           </Button>
           <Button asChild>
